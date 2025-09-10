@@ -539,7 +539,8 @@ class HelloTriangleApplication {
     }
 
     void cleanup() {
-        vkDestroySwapchainKHR(device, swapChain, nullptr);
+        for (auto imageView : swapChainImageViews)
+            vkDestroySwapchainKHR(device, swapChain, nullptr);
         vkDestroyDevice(device, nullptr);
         if (enableValidationLayers) {
             DestroyDebugUtilsMessengerEXT(instance, debugMessenger, nullptr);
